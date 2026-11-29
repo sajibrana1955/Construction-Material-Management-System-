@@ -1,8 +1,41 @@
 ```cpp
 #include<iostream>
+#include<string>
 using namespace std;
+struct Product{
+  int id;
+  string name;
+  double price;
+  int quantity;
+  Product*next; 
+};
+Product*head=nullptr;
+void addproduct(int id,string name,double price,int quantity){
+    Product*temp=head;
+    while(temp!=nullptr){
+        if(temp->id==id){
+            cout<<"Error: Product ID already exists!"<<endl;
+            return;
+        }
+        temp=temp->next;
+    }
+    Product*newproduct=new Product{id,name,price,quantity};
+    if(head==nullptr){
+        head=newproduct;
+    }
+    else{
+        Product*current=head;
+        while(current->next!=nullptr){
+            current=current->next;
+        }
+        current->next=newproduct;
+    }
+    cout<<"Product added successfully!"<<endl;
+}
 int main ()
 {
+    int choice;
+    do{
     cout<<"\n====Construction Material Management System===="<<endl;
     cout<<"1. Add to Cart Product"<<endl;
     cout<<"2. Delete Product"<<endl;
@@ -16,6 +49,31 @@ int main ()
     cout<<"10. Process Restock Request (Queue)"<<endl;
     cout<<"11. Exit"<<endl;
     cout<<"Enter your choice: ";
+    cin>>choice;
+    switch (choice){
+        case 1:{
+            int id;
+            string name;
+            double price;
+            int quantity;
+            cout<<"Enter Product ID:";
+            cin>>id;
+            cout<<"Enter Product Name:";
+            cin>>name;
+            cout<<"Enter Product Price:";
+            cin>>price;
+            cout<<"Enter Quantity:";
+            cin>>quantity;
+            addproduct(id,name,price,quantity);
+            break;
+        }
+        case 11:
+        cout<<"Exiting program. Thank you!"<<endl;
+        default:
+        cout<<"This option is not implemented yet!"<<endl;
+    }
+    }
+    while(choice!=11);
     return 0;
 }
 ```
