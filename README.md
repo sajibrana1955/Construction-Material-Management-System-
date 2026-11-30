@@ -1,6 +1,7 @@
 ```cpp
 #include<iostream>
 #include<string>
+#include<stack>
 using namespace std;
 struct Product{
   int id;
@@ -9,7 +10,16 @@ struct Product{
   int quantity;
   Product*next; 
 };
+struct Action {
+    string type;//"ADD","DELETE","UPDATE"
+    int id;
+    string name;
+    double price;
+    int quantity;
+};
 Product*head=nullptr;
+stack<Action> undoStack;
+stack<Action> redoStack;
 void addproduct(int id,string name,double price,int quantity){
     Product*temp=head;
     while(temp!=nullptr){
@@ -57,6 +67,24 @@ void deleteproduct(int id){
     delete temp;
     cout<<"Product deleted successfully!"<<endl;
 }
+void updateproduct(int id, double newPrice, int newQty, bool recordAction) {
+    Product* current = head;
+    while(current != nullptr && current->id != id) {
+        current = current->next;
+    }
+    if(current == nullptr) {
+        cout << "Product ID not found!\n";
+        return;
+    }
+    if(recordAction) {
+        undoStack.push({"UPDATE", current->id, current->name, current->price, current->quantity});
+        while(!redoStack.empty())
+            redoStack.pop();
+    }
+    current->price = newPrice;
+    current->quantity = newQty;
+    cout << "Product updated successfully!\n";
+}
 int main ()
 {
     int choice;
@@ -97,6 +125,18 @@ int main ()
             cout<<"Enter Product ID to delete: ";
             cin>>id;
             deleteproduct(id);
+            break;
+    }
+        case 3: {
+            int id, qty;
+            double price;
+            cout << "Enter Product ID to update: ";
+            cin >> id;
+            cout << "Enter New Price: ";
+            cin >> price;
+            cout << "Enter New Quantity: ";
+            cin >> qty;
+            updateproduct(id, price, qty);
             break;
     }
         case 11:
