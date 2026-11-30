@@ -32,6 +32,31 @@ void addproduct(int id,string name,double price,int quantity){
     }
     cout<<"Product added successfully!"<<endl;
 }
+void deleteproduct(int id){
+    if(head==nullptr){
+        cout<<"No product available!"<<endl;
+        return;
+    }
+    Product*temp=head;
+    Product*prev=nullptr;
+    while(temp!=nullptr && temp->id!=id){
+        prev=temp;
+        temp=temp->next;
+    }
+
+    if(temp==nullptr){
+        cout<<"Product not found!"<<endl;
+        return;
+    }
+    if (prev==nullptr){
+        head=temp->next;
+    }
+    else{
+        prev->next=temp->next;
+    }
+    delete temp;
+    cout<<"Product deleted successfully!"<<endl;
+}
 int main ()
 {
     int choice;
@@ -67,6 +92,13 @@ int main ()
             addproduct(id,name,price,quantity);
             break;
         }
+        case 2:{
+            int id;
+            cout<<"Enter Product ID to delete: ";
+            cin>>id;
+            deleteproduct(id);
+            break;
+    }
         case 11:
         cout<<"Exiting program. Thank you!"<<endl;
         default:
