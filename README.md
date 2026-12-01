@@ -121,6 +121,16 @@ void displayProducts(){
     }
     cout<<"=========================================\n";
 }
+//6.Calculate Total Inventory Cost
+void calculateTotalCost(){
+    double totalCost=0;
+    Product* current=head;
+    while (current!=nullptr) {
+        totalCost+=(current->price*current->quantity);
+        current=current->next;
+    }
+    cout<<"Total Cost of All Materials in Inventory: "<<totalCost<<" BDT\n";
+}
 int main ()
 {
     int choice;
@@ -180,6 +190,9 @@ int main ()
             break;
         case 5:
             displayProducts();
+            break;
+        case 6:
+            calculateTotalCost();
             break;
         case 11:
         cout<<"Exiting program. Thank you!"<<endl;
