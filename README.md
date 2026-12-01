@@ -85,6 +85,25 @@ void updateproduct(int id, double newPrice, int newQty, bool recordAction) {
     current->quantity = newQty;
     cout << "Product updated successfully!\n";
 }
+//4.Search Product
+void searchProduct(){
+    int id;
+    cout<<"Enter Product ID to search: ";
+    cin>>id;
+    Product*current=head;
+    while(current!=nullptr){
+        if(current->id==id){
+            cout<<"\n--- Product Found ---\n";
+            cout<<"ID: "<<current->id<<"\n";
+            cout<<"Name: "<<current->name<<"\n";
+            cout<<"Price: "<<current->price<<"\n";
+            cout<<"Quantity: "<<current->quantity<<"\n";
+            return;
+        }
+        current=current->next;
+    }
+    cout<<"Product not found!\n";
+}
 int main ()
 {
     int choice;
@@ -139,6 +158,9 @@ int main ()
             updateproduct(id, price, qty);
             break;
     }
+        case 4:
+            searchProduct();
+            break;
         case 11:
         cout<<"Exiting program. Thank you!"<<endl;
         default:
