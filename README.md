@@ -104,7 +104,6 @@ void searchProduct(){
     }
     cout<<"Product not found!\n";
 }
-//5.Display All Products
 void displayProducts(){
     if(head==nullptr){
         cout<<"Inventory is empty!\n";
