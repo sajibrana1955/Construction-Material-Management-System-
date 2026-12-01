@@ -167,6 +167,29 @@ void undoOperation() {
         }
     }
 }
+// 8. Redo Operation
+void redoOperation() {
+    if (redoStack.empty()) {
+        cout << "Nothing to Redo!\n";
+        return;
+    }
+
+    Action nextAction = redoStack.top();
+    redoStack.pop();
+
+    if (nextAction.type == "ADD") {
+        addProduct(nextAction.id, nextAction.name, nextAction.price, nextAction.quantity, true);
+        cout << "Redo successful.\n";
+    }
+    else if (nextAction.type == "DELETE") {
+        deleteProduct(nextAction.id, true);
+        cout << "Redo successful.\n";
+    }
+    else if (nextAction.type == "UPDATE") {
+        updateProduct(nextAction.id, nextAction.price, nextAction.quantity, true);
+        cout << "Redo successful.\n";
+    }
+}
 int main ()
 {
     int choice;
