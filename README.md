@@ -131,6 +131,42 @@ void calculateTotalCost(){
     }
     cout<<"Total Cost of All Materials in Inventory: "<<totalCost<<" BDT\n";
 }
+// 7. Undo Operation
+void undoOperation() {
+    if (undoStack.empty()) {
+        cout << "Nothing to Undo!\n";
+        return;
+    }
+
+    Action lastAction = undoStack.top();
+    undoStack.pop();
+
+    if (lastAction.type == "ADD") {
+        // Reverse of ADD is DELETE
+        deleteProduct(lastAction.id, false);
+        redoStack.push(lastAction);
+        cout << "Undo successful (Added product removed).\n";
+    }
+    else if (lastAction.type == "DELETE") {
+        // Reverse of DELETE is ADD back
+        addProduct(lastAction.id, lastAction.name, lastAction.price, lastAction.quantity, false);
+        redoStack.push(lastAction);
+        cout << "Undo successful (Deleted product restored).\n";
+    }
+    else if (lastAction.type == "UPDATE") {
+        // Find current state to push to redo, then restore old state
+        Product* current = head;
+        while (current != nullptr && current->id != lastAction.id) {
+            current = current->next;
+        }
+        if (current != nullptr) {
+            redoStack.push({"UPDATE", current->id, current->name, current->price, current->quantity});
+            current->price = lastAction.price;
+            current->quantity = lastAction.quantity;
+            cout << "Undo successful (Product update reverted).\n";
+        }
+    }
+}
 int main ()
 {
     int choice;
