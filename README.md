@@ -190,6 +190,14 @@ void redoOperation() {
         cout << "Redo successful.\n";
     }
 }
+// 9. Queue: Add Restock Request (FIFO)
+void addRestockRequest() {
+    string materialName;
+    cout << "Enter material name for restock request: ";
+    cin >> materialName;
+    restockQueue.push(materialName);
+    cout << "Restock request added to queue successfully!\n";
+}
 int main ()
 {
     int choice;
