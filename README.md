@@ -198,6 +198,15 @@ void addRestockRequest() {
     restockQueue.push(materialName);
     cout << "Restock request added to queue successfully!\n";
 }
+// 10. Queue: Process Restock Request
+void processRestockRequest() {
+    if (restockQueue.empty()) {
+        cout << "No pending restock requests!\n";
+        return;
+    }
+    cout << "Processing restock request for: " << restockQueue.front() << "\n";
+    restockQueue.pop();
+}
 int main ()
 {
     int choice;
