@@ -104,6 +104,24 @@ void searchProduct(){
     }
     cout<<"Product not found!\n";
 }
+//5.Display All Products
+void displayProducts(){
+    if(head==nullptr){
+        cout<<"Inventory is empty!\n";
+        return;
+    }
+    cout<<"\n=========================================\n";
+    cout<<"        CONSTRUCTION MATERIAL INVENTORY\n";
+    cout<<"=========================================\n";
+    cout<<"ID\tName\t\tPrice\tQuantity\n";
+    cout<<"-----------------------------------------\n";
+    Product*current=head;
+    while(current!=nullptr){
+        cout<<current->id<<"\t"<<current->name<<"\t\t"<<current->price<<"\t"<<current->quantity <<"\n";
+        current=current->next;
+    }
+    cout<<"=========================================\n";
+}
 int main ()
 {
     int choice;
@@ -160,6 +178,9 @@ int main ()
     }
         case 4:
             searchProduct();
+            break;
+        case 5:
+            displayProducts();
             break;
         case 11:
         cout<<"Exiting program. Thank you!"<<endl;
