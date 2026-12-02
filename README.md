@@ -1,6 +1,7 @@
 ```cpp
 #include<iostream>
 #include<string>
+#include <queue>
 #include<stack>
 using namespace std;
 struct Product{
@@ -20,6 +21,18 @@ struct Action {
 Product*head=nullptr;
 stack<Action> undoStack;
 stack<Action> redoStack;
+queue<string>restockQueue;
+// Function Prototypes
+void addProduct(int id,string name,double price,int quantity,bool recordAction=true);
+void deleteProduct(int id,bool recordAction=true);
+void updateProduct(int id,double newPrice,int newQty,bool recordAction=true);
+void searchProduct();
+void displayProducts();
+void calculateTotalCost();
+void undoOperation();
+void redoOperation();
+void addRestockRequest();
+void processRestockRequest();
 void addproduct(int id,string name,double price,int quantity){
     Product*temp=head;
     while(temp!=nullptr){
@@ -67,7 +80,7 @@ void deleteproduct(int id){
     delete temp;
     cout<<"Product deleted successfully!"<<endl;
 }
-void updateproduct(int id, double newPrice, int newQty, bool recordAction) {
+void updateproduct(int id, double newPrice, int newQty, bool recordAction=true) {
     Product* current = head;
     while(current != nullptr && current->id != id) {
         current = current->next;
