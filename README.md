@@ -20,7 +20,7 @@ struct Action {
 Product*head=nullptr;
 stack<Action> undoStack;
 stack<Action> redoStack;
-void addproduct(int id,string name,double price,int quantity, nullptr){
+void addproduct(int id,string name,double price,int quantity){
     Product*temp=head;
     while(temp!=nullptr){
         if(temp->id==id){
@@ -29,7 +29,7 @@ void addproduct(int id,string name,double price,int quantity, nullptr){
         }
         temp=temp->next;
     }
-    Product*newproduct=new Product{id,name,price,quantity};
+    Product*newproduct=new Product{id,name,price,quantity,nullptr};
     if(head==nullptr){
         head=newproduct;
     }
