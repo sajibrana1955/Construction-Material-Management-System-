@@ -4,6 +4,7 @@
 #include <queue>
 #include<stack>
 using namespace std;
+// Product Structure
 struct Product{
   int id;
   string name;
@@ -11,6 +12,7 @@ struct Product{
   int quantity;
   Product*next; 
 };
+//Action Structure for Undo/Redo
 struct Action {
     string type;//"ADD","DELETE","UPDATE"
     int id;
@@ -18,6 +20,7 @@ struct Action {
     double price;
     int quantity;
 };
+//Global Pointers and Structures
 Product*head=nullptr;
 stack<Action> undoStack;
 stack<Action> redoStack;
@@ -33,31 +36,39 @@ void undoOperation();
 void redoOperation();
 void addRestockRequest();
 void processRestockRequest();
-void addproduct(int id,string name,double price,int quantity){
+// 1.Add Product
+void addProduct(int id,string name,double price,int quantity,bool recordAction){
+    // Check if ID already exists
     Product*temp=head;
     while(temp!=nullptr){
         if(temp->id==id){
-            cout<<"Error: Product ID already exists!"<<endl;
+            cout<<"Error: Product ID already exists!\n";
             return;
         }
         temp=temp->next;
     }
-    Product*newproduct=new Product{id,name,price,quantity,nullptr};
+    Product*newProduct=new Product{id,name,price,quantity,nullptr};
     if(head==nullptr){
-        head=newproduct;
+        head=newProduct;
     }
     else{
         Product*current=head;
         while(current->next!=nullptr){
             current=current->next;
         }
-        current->next=newproduct;
+        current->next=newProduct;
+    }
+    if(recordAction){
+        undoStack.push({"ADD",id,name,price,quantity});
+        //Clear redo stack on new action
+        while(!redoStack.empty())redoStack.pop();
     }
     cout<<"Product added successfully!"<<endl;
 }
-void deleteproduct(int id){
+//2.Delete Product
+void deleteProduct(int id,bool recordAction){
     if(head==nullptr){
-        cout<<"No product available!"<<endl;
+        cout<<"No product available!\n";
         return;
     }
     Product*temp=head;
@@ -68,19 +79,23 @@ void deleteproduct(int id){
     }
 
     if(temp==nullptr){
-        cout<<"Product not found!"<<endl;
+        cout<<"Product not found!\n";
         return;
     }
+    if(recordAction){
+        undoStack.push({"DELETE",temp->id,temp->name,temp->price,temp->quantity});
+        while(!redoStack.empty()) redoStack.pop();
+    }
     if (prev==nullptr){
-        head=temp->next;
+        head=head->next;
     }
     else{
         prev->next=temp->next;
     }
     delete temp;
-    cout<<"Product deleted successfully!"<<endl;
+    cout<<"Product deleted successfully!\n";
 }
-void updateproduct(int id, double newPrice, int newQty, bool recordAction=true) {
+void updateProduct(int id, double newPrice, int newQty, bool recordAction) {
     Product* current = head;
     while(current != nullptr && current->id != id) {
         current = current->next;
@@ -224,18 +239,18 @@ int main ()
 {
     int choice;
     do{
-    cout<<"\n====Construction Material Management System===="<<endl;
-    cout<<"1. Add to Cart Product"<<endl;
-    cout<<"2. Delete Product"<<endl;
-    cout<<"3. Update Product"<<endl;
-    cout<<"4. Search Product"<<endl;
-    cout<<"5. Display All Products"<<endl;
-    cout<<"6. Calculate Total Cost"<<endl;
-    cout<<"7. Undo Operation"<<endl;
-    cout<<"8. Redo Operation"<<endl;
-    cout<<"9. Add Restock Request (Queue)"<<endl;
-    cout<<"10. Process Restock Request (Queue)"<<endl;
-    cout<<"11. Exit"<<endl;
+    cout<<"\n====Construction Material Management System====\n";
+    cout<<"1. Add to Cart Product\n";
+    cout<<"2. Delete Product\n";
+    cout<<"3. Update Product\n";
+    cout<<"4. Search Product\n";
+    cout<<"5. Display All Products\n";
+    cout<<"6. Calculate Total Cost\n";
+    cout<<"7. Undo Operation\n";
+    cout<<"8. Redo Operation\n";
+    cout<<"9. Add Restock Request (Queue)\n";
+    cout<<"10. Process Restock Request (Queue)\n";
+    cout<<"11. Exit\n";
     cout<<"Enter your choice: ";
     cin>>choice;
     switch (choice){
@@ -252,14 +267,14 @@ int main ()
             cin>>price;
             cout<<"Enter Quantity:";
             cin>>quantity;
-            addproduct(id,name,price,quantity);
+            addProduct(id,name,price,quantity);
             break;
         }
         case 2:{
             int id;
             cout<<"Enter Product ID to delete: ";
             cin>>id;
-            deleteproduct(id);
+            deleteProduct(id);
             break;
     }
         case 3: {
@@ -271,7 +286,7 @@ int main ()
             cin >> price;
             cout << "Enter New Quantity: ";
             cin >> qty;
-            updateproduct(id, price, qty);
+            updateProduct(id, price, qty);
             break;
     }
         case 4:
@@ -283,10 +298,23 @@ int main ()
         case 6:
             calculateTotalCost();
             break;
+        case 7:
+            undoOperation();
+            break;
+        case 8:
+            redoOperation();
+            break;
+        case 9:
+            addRestockRequest();
+            break;
+        case 10:
+            processRestockRequest();
+            break;
         case 11:
         cout<<"Exiting program. Thank you!"<<endl;
+         break;
         default:
-        cout<<"This option is not implemented yet!"<<endl;
+        cout<<"This option is not implemented yet!\n";
     }
     }
     while(choice!=11);
