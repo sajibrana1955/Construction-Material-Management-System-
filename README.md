@@ -71,28 +71,28 @@ void deleteProduct(int id,bool recordAction){
         cout<<"No product available!\n";
         return;
     }
-    Product*temp=head;
+    Product*current=head;
     Product*prev=nullptr;
-    while(temp!=nullptr && temp->id!=id){
-        prev=temp;
-        temp=temp->next;
+    while(current!=nullptr && current->id!=id){
+        prev=current;
+        current=current->next;
     }
 
-    if(temp==nullptr){
+    if(current==nullptr){
         cout<<"Product not found!\n";
         return;
     }
     if(recordAction){
-        undoStack.push({"DELETE",temp->id,temp->name,temp->price,temp->quantity});
+        undoStack.push({"DELETE",current->id,current->name,current->price,current->quantity});
         while(!redoStack.empty()) redoStack.pop();
     }
     if (prev==nullptr){
         head=head->next;
     }
     else{
-        prev->next=temp->next;
+        prev->next=current->next;
     }
-    delete temp;
+    delete current;
     cout<<"Product deleted successfully!\n";
 }
 void updateProduct(int id, double newPrice, int newQty, bool recordAction) {
